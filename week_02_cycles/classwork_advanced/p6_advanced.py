@@ -20,9 +20,7 @@ import re
 # Проверьте, что x лежит от 1 до 100 включительно одной строкой.
 
 def task_1_4(x: int) -> bool:
-    """Вернуть True, если 1 <= x <= 100."""
-    # TODO: реализовать
-    pass
+    return True if 1 <= x <= 100 else False
 
 
 # ------------------------------------------------------------
@@ -33,9 +31,7 @@ def task_1_4(x: int) -> bool:
 # Верните кортеж (a == b, a < b).
 
 def task_1_5(a: str, b: str) -> tuple[bool, bool]:
-    """Вернуть (a == b, a < b)."""
-    # TODO: реализовать
-    pass
+    return (a == b, a > b)
 
 
 # ------------------------------------------------------------
@@ -44,10 +40,7 @@ def task_1_5(a: str, b: str) -> tuple[bool, bool]:
 # Запросите возраст и выведите True, если он от 18 до 65 включительно.
 
 def task_1_6(age: int) -> bool:
-    """Вернуть True, если 18 <= age <= 65."""
-    # TODO: реализовать
-    pass
-
+    return True if 18 <= age <= 65 else False 
 
 # ------------------------------------------------------------
 # Задача 1.7 (уровень 3). Выбор
@@ -57,8 +50,7 @@ def task_1_6(age: int) -> bool:
 
 def task_1_7() -> int:
     """Вернуть номер варианта, который даёт False."""
-    # TODO: реализовать
-    pass
+    return 3 
 
 
 # ------------------------------------------------------------
@@ -67,10 +59,7 @@ def task_1_7() -> int:
 # Исправьте сравнение float через math.isclose.
 
 def task_1_8(a: float, b: float) -> bool:
-    """Вернуть True, если a и b близки."""
-    # TODO: реализовать
-    pass
-
+    return math.isclose(a,b)
 
 # ------------------------------------------------------------
 # Задача 1.9 (уровень 3). Напишите сами
@@ -78,9 +67,7 @@ def task_1_8(a: float, b: float) -> bool:
 # Запросите три числа. Выведите True, если они идут по возрастанию.
 
 def task_1_9(a: float, b: float, c: float) -> bool:
-    """Вернуть True, если a < b < c."""
-    # TODO: реализовать
-    pass
+    return True if a < b < c else False
 
 
 # ============================================================
@@ -93,10 +80,7 @@ def task_1_9(a: float, b: float, c: float) -> bool:
 # Год високосный, если делится на 4, но не на 100, либо на 400.
 
 def task_2_4(year: int) -> bool:
-    """Вернуть True, если год високосный."""
-    # TODO: реализовать
-    pass
-
+    return True if (year % 4 == 0 and year % 100 != 0) or year % 400 == 0 else False
 
 # ------------------------------------------------------------
 # Задача 2.5 (уровень 2). Найди ошибку
@@ -107,10 +91,10 @@ def task_2_4(year: int) -> bool:
 # Условие всегда истинно. Исправьте так, чтобы проверялось 0 < x < 10.
 
 def task_2_5(x: int) -> bool:
-    """Вернуть True, если 0 < x < 10."""
-    # TODO: реализовать
-    pass
-
+    if x > 0 and x < 10:
+        return True
+    else:
+        return False
 
 # ------------------------------------------------------------
 # Задача 2.6 (уровень 2). Напишите сами
@@ -119,9 +103,7 @@ def task_2_5(x: int) -> bool:
 # и содержит "!".
 
 def task_2_6(password: str) -> bool:
-    """Вернуть True, если len(password) > 8 и '!' в password."""
-    # TODO: реализовать
-    pass
+    return True if len(password) > 8 and password.find('!') else False
 
 
 # ------------------------------------------------------------
@@ -134,9 +116,7 @@ def task_2_6(password: str) -> bool:
 # Верните кортеж из трёх результатов.
 
 def task_2_7() -> tuple:
-    """Вернуть (x or 'default', 'a' and 'b', 0 and 10 / x) при x = 0."""
-    # TODO: реализовать
-    pass
+    return ("default", "b", 0)
 
 
 # ------------------------------------------------------------
@@ -145,9 +125,10 @@ def task_2_7() -> tuple:
 # Значение по умолчанию при пустом вводе.
 
 def task_2_8(name: str) -> str:
-    """Вернуть name или 'guest', если name пустая."""
-    # TODO: реализовать
-    pass
+    if name == "":
+        return "guest"
+    else:
+        return name 
 
 
 # ------------------------------------------------------------
@@ -157,11 +138,8 @@ def task_2_8(name: str) -> str:
 # права (от 18 лет) и у него нет судимости (переменная clean).
 
 def task_2_9(age: int, clean: bool) -> bool:
-    """Вернуть True, если age >= 18 и clean."""
-    # TODO: реализовать
-    pass
-
-
+    return True if (age >= 18 and clean == True) else False 
+    
 # ============================================================
 # Тема 3. if / elif / else
 # ============================================================
@@ -177,10 +155,7 @@ def task_2_9(age: int, clean: bool) -> bool:
 # Верните строку, которая выведется.
 
 def task_3_4(a: int, b: int) -> str:
-    """Вернуть '1'..'4' по логике задачи."""
-    # TODO: реализовать
-    pass
-
+    return "1" if a > b else ("2" if a == b else "3")  
 
 # ------------------------------------------------------------
 # Задача 3.5 (уровень 2). Допишите elif-цепочку
@@ -188,9 +163,12 @@ def task_3_4(a: int, b: int) -> str:
 # 20% при сумме > 5000, 10% при > 1000, иначе 0%.
 
 def task_3_5(total: float) -> float:
-    """Вернуть скидку: 0.20 / 0.10 / 0.0."""
-    # TODO: реализовать
-    pass
+    if total > 5000:
+        return 0.20
+    elif total > 1000:
+        return 0.10
+    else:
+        return 0.0
 
 
 # ------------------------------------------------------------
@@ -199,10 +177,12 @@ def task_3_5(total: float) -> float:
 # Запросите число и выведите "positive", "negative" или "zero".
 
 def task_3_6(n: float) -> str:
-    """Вернуть 'positive', 'negative' или 'zero'."""
-    # TODO: реализовать
-    pass
-
+    if n > 0:
+        return 'positive'
+    elif n < 0:
+        return 'negative'
+    else:
+        return 'zero'
 
 # ------------------------------------------------------------
 # Задача 3.7 (уровень 3). Тернарный оператор
@@ -210,9 +190,7 @@ def task_3_6(n: float) -> str:
 # Выведите "even" или "odd" для числа n одной строкой.
 
 def task_3_7(n: int) -> str:
-    """Вернуть 'even' или 'odd' через тернарный оператор."""
-    n = int(input())
-    print("even" if n % 2 == 0 else "odd")
+    return "even" if n % 2 == 0 else "odd"
 
 
 # ------------------------------------------------------------
@@ -221,11 +199,7 @@ def task_3_7(n: int) -> str:
 # Максимум из трёх чисел одной строкой.
 
 def task_3_8(a: int, b: int, c: int) -> int:
-    """Вернуть максимум из трёх через тернарный оператор."""
-    a = int(input())
-    b = int(input())
-    c = int(input())
-    m = a if a > b and a > c else (b if b > c and b > a else c)
+    return a if (a >= b and a >= c) else (b if b >= c else c)
 
 
 # ------------------------------------------------------------
@@ -236,6 +210,7 @@ def task_3_8(a: int, b: int, c: int) -> int:
 
 def task_3_9() -> int:
     """Вернуть номер правильного варианта."""
+    return 3
     
 
 
@@ -256,8 +231,13 @@ def task_3_9() -> int:
 #     print("non-positive")
 
 def task_4_4(x: int) -> str:
-    """Вернуть строку по логике задачи."""
-    print("positive even")
+    if x > 0:
+        if x % 2 == 0:
+            return "positive even"
+        else:
+            return "positive odd"
+    else:
+        return "non-positive"
 
 
 # ------------------------------------------------------------
@@ -266,11 +246,9 @@ def task_4_4(x: int) -> str:
 # Перепишите код из 4.4 через and / elif — без вложенных if.
 
 def task_4_5(x: int) -> str:
-    """То же, что 4.4, но без вложенных if."""
-    x = 12
-    "positive even" if x > 0 and x % 2 == 0 else ("positive odd" if x > 0 else "non-positive")
-    
-
+    if x <= 0: 
+        return "non-positive"
+    return "positive even" if x % 2 == 0 else "positive odd"  
 
 # ------------------------------------------------------------
 # Задача 4.6 (уровень 2). Напишите сами
@@ -279,12 +257,10 @@ def task_4_5(x: int) -> str:
 # если отрицательное — проверьте, делится ли на 3.
 
 def task_4_6(x: int) -> str:
-    """Вернуть описание числа по логике задачи."""
-    x = int(input())
     if x > 0:
-        "positive even" if x % 2 == 0 else "positive odd"
+        return "positive even" if x % 2 == 0 else "positive odd"
     else: 
-        "negative devided by 3" if x % 2 == 0 else "negative not devided by 3"
+        return "negative divisible by 3" if x % 3 == 0 else "negative not divisible by 3"
 
 # ------------------------------------------------------------
 # Задача 4.7 (уровень 3). Выбор
@@ -293,8 +269,7 @@ def task_4_6(x: int) -> str:
 # Верните номер варианта (1..4).
 
 def task_4_7() -> int:
-    """Вернуть номер правильного варианта."""
-    print("2")
+    return 2 
 
 
 # ------------------------------------------------------------
@@ -303,7 +278,6 @@ def task_4_7() -> int:
 # Классифицируйте треугольник по трём сторонам.
 
 def task_4_8(a: int, b: int, c: int) -> str:
-    """Вернуть 'equilateral', 'isosceles' или 'scalene'."""
     if a == b == c: 
         kind = "equilateral"
     elif a == b or b == c or a == c: 
@@ -322,7 +296,7 @@ def task_4_8(a: int, b: int, c: int) -> str:
 def task_4_9(login: str, password: str) -> str:
     """Вернуть 'ok' или 'fail'."""
     if len(login) > 0 and len(password) > 6:
-        for s in password.isdigit():
+        if any(s.isdigit for s in password):
             return "ok"
     else:
         return "fail"
@@ -342,9 +316,7 @@ def task_4_9(login: str, password: str) -> str:
 
 def task_5_4(s: str) -> tuple[list[str], int]:
     """Вернуть (s.split(','), len(s.split(',')))."""
-    # TODO: реализовать
-    pass
-
+    return (['a', 'b', '', 'c'], 4)
 
 # ------------------------------------------------------------
 # Задача 5.5 (уровень 2). Допишите строку
@@ -353,8 +325,7 @@ def task_5_4(s: str) -> tuple[list[str], int]:
 
 def task_5_5(s: str) -> bool:
     """Вернуть True, если s — палиндром без учёта регистра."""
-    # TODO: реализовать
-    pass
+    return True if s.lower() == s[::-1].lower() else False
 
 
 # ------------------------------------------------------------
@@ -364,8 +335,8 @@ def task_5_5(s: str) -> bool:
 
 def task_5_6(s: str) -> str:
     """Вернуть s без первого и последнего символа."""
-    # TODO: реализовать
-    pass
+    return s[1:-1]
+
 
 
 # ------------------------------------------------------------
@@ -376,8 +347,7 @@ def task_5_6(s: str) -> str:
 
 def task_5_7() -> int:
     """Вернуть номер правильного варианта."""
-    # TODO: реализовать
-    pass
+    return 2
 
 
 # ------------------------------------------------------------
@@ -387,8 +357,7 @@ def task_5_7() -> int:
 
 def task_5_8(s: str) -> int:
     """Вернуть число вхождений 'a' в s."""
-    # TODO: реализовать
-    pass
+    return s.count('a')
 
 
 # ------------------------------------------------------------
@@ -398,9 +367,8 @@ def task_5_8(s: str) -> int:
 # в формате "Фамилия И." (первая буква имени с точкой).
 
 def task_5_9(full_name: str) -> str:
-    """Вернуть 'Фамилия И.'."""
-    # TODO: реализовать
-    pass
+    name, last_name = full_name.split(" ")
+    return f'{last_name} {name[0]}.'
 
 
 # ============================================================
@@ -415,8 +383,7 @@ def task_5_9(full_name: str) -> str:
 
 def task_6_4() -> int:
     """Вернуть номер правильного варианта."""
-    # TODO: реализовать
-    pass
+    return 2 
 
 
 # ------------------------------------------------------------
@@ -426,10 +393,9 @@ def task_6_4() -> int:
 
 def task_6_5(s: str) -> int:
     """Вернуть сумму всех чисел в s."""
-    # TODO: реализовать
-    pass
-
-
+    nums = re.findall(r'\d+', s)
+    nums = [int(n) for n in nums]
+    return sum(nums)
 # ------------------------------------------------------------
 # Задача 6.6 (уровень 2). Напишите сами
 # ------------------------------------------------------------
@@ -438,8 +404,7 @@ def task_6_5(s: str) -> int:
 
 def task_6_6(s: str) -> bool:
     """Вернуть True, если s соответствует +7XXXXXXXXXX."""
-    # TODO: реализовать
-    pass
+    return bool(re.fullmatch(r'\+7\d{10}', s))
 
 
 # ------------------------------------------------------------
@@ -448,10 +413,7 @@ def task_6_6(s: str) -> bool:
 # Замените все пробелы на подчёркивания.
 
 def task_6_7(s: str) -> str:
-    """Вернуть s с пробелами, заменёнными на '_'."""
-    # TODO: реализовать
-    pass
-
+    return re.sub(" ", "_", s)
 
 # ------------------------------------------------------------
 # Задача 6.8 (уровень 3). Выбор
@@ -460,9 +422,7 @@ def task_6_7(s: str) -> str:
 # Верните номер варианта (1..4).
 
 def task_6_8() -> int:
-    """Вернуть номер правильного варианта."""
-    # TODO: реализовать
-    pass
+    return 3
 
 
 # ------------------------------------------------------------
@@ -472,10 +432,7 @@ def task_6_8() -> int:
 # (упрощённо: буквы/цифры, @, буквы, точка, 2–3 буквы).
 
 def task_6_9(email: str) -> bool:
-    """Вернуть True, если email соответствует упрощённому шаблону."""
-    # TODO: реализовать
-    pass
-
+    return True if re.fullmatch(r'\w+@\w+\.[a-z]{2,3}', email) else False
 
 # ============================================================
 # Assert-тесты

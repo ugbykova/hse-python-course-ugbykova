@@ -28,33 +28,47 @@ import re
 
 def hw_1_1_login_ok(login: str) -> bool:
     """Вернуть True, если логин корректен."""
-    # TODO: реализовать
-    pass
+    return True if (3 <= len(login) <= 20 and " " not in login) else False
 
 
 def hw_1_2_email_ok(email: str) -> bool:
     """Вернуть True, если email подходит под шаблон."""
-    # TODO: реализовать
-    pass
+    return True if re.fullmatch(r'\w+@\w+\.[a-z]{2,3}', email) else False
 
 
 def hw_1_3_age_ok(age: int) -> bool:
     """Вернуть True, если 18 <= age <= 120."""
-    # TODO: реализовать
-    pass
+    return True if 18 <= age <= 120 else False
 
 
 def hw_1_4_all_ok(login: str, email: str, age: int) -> bool:
     """Вернуть True, если все поля корректны."""
-    # TODO: реализовать
-    pass
+    return True if (hw_1_1_login_ok(login) == True and hw_1_2_email_ok(email) == True and hw_1_3_age_ok(age) == True) else False
 
 
 def hw_1_5_first_error(login: str, email: str, age: int) -> str:
     """Вернуть текст первой ошибки или 'ok'."""
-    # TODO: реализовать
-    pass
+    
+    if "" == login:
+        return "empty login"
+    elif " " in login:
+        return "space in login"
+    elif len(login) > 20:
+        return "long login"  
+    elif len(login) < 3:
+        return "short login"
+    
 
+    if re.fullmatch(r'\w+@\w+\.[a-z]{2,3}', email) == None:
+        return "bad email"
+
+    if age <= 18:
+        return "too young"
+    elif age >= 120:
+        return "too old"
+
+    else:
+        return "ok"
 
 # ============================================================
 # Assert-тесты

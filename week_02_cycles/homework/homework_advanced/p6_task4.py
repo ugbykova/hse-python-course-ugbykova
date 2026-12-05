@@ -26,50 +26,57 @@
 
 def hw_4_1_pos_even(x: int) -> bool:
     """Вернуть True, если x > 0 и x % 2 == 0."""
-    # TODO: реализовать
-    pass
+    return True if x > 0 and x % 2 == 0 else False
 
 
 def hw_4_2_neg_div3(x: int) -> bool:
     """Вернуть True, если x < 0 и x % 3 == 0."""
-    # TODO: реализовать
-    pass
+    return True if x < 0 and x % 3 == 0 else False 
 
 
 def hw_4_3_is_zero(x: int) -> bool:
     """Вернуть True, если x == 0."""
-    # TODO: реализовать
-    pass
+    return True if x == 0 else False 
 
 
 def hw_4_4_describe(x: int) -> str:
     """Вернуть описание значения."""
-    # TODO: реализовать
-    pass
+    if x > 0:
+        if x % 2 == 0:
+            return "positive even"
+        else:
+            return "positive odd"
+    elif x < 0:
+        if x % 3 == 0:
+            return "negative div3"
+        else:
+            return "negative not div3"
+    else: 
+        return "zero"
 
 
 def hw_4_5_all_positive(values: list[int]) -> bool:
     """Вернуть True, если все значения > 0."""
-    # TODO: реализовать
-    pass
-
+    return all(n > 0 for n in values)
 
 def hw_4_6_has_zero(values: list[int]) -> bool:
     """Вернуть True, если есть хотя бы один 0."""
-    # TODO: реализовать
-    pass
-
+    return any(n == 0 for n in values)
 
 def hw_4_7_all_valid(values: list[int]) -> bool:
     """Вернуть True, если все значения корректны."""
-    # TODO: реализовать
-    pass
+    return all(
+        (n > 0 and n % 2 == 0) or (n < 0 and n % 3 == 0) or n == 0
+        for n in values)
 
 
 def hw_4_8_first_bad(values: list[int]) -> int | None:
     """Вернуть первое плохое значение или None."""
-    # TODO: реализовать
-    pass
+    for n in values:
+        good = (n > 0 and n % 2 == 0) or (n < 0 and n % 3 == 0) or n == 0
+        if not good:
+            return n
+    return None
 
 
 # ============================================================

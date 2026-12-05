@@ -21,8 +21,7 @@ def is_long_enough(password, min_length=8):
 
     См.: https://docs.python.org/3/library/functions.html#len
     """
-    check = True if len(password) >= min_length else False
-    return check
+    return len(password) >= min_length
 
 
 
@@ -31,8 +30,8 @@ def has_lowercase(password):
 
     См.: https://docs.python.org/3/library/stdtypes.html#str.islower
     """
-    check = True if any(letter.islower() for letter in password) else False
-    return check
+    return any(letter.islower() for letter in password) 
+     
 
 
 def has_no_spaces(password):
@@ -40,8 +39,8 @@ def has_no_spaces(password):
 
     См.: https://docs.python.org/3/library/stdtypes.html#str.isspace
     """
-    check = True if not any(letter.isspace() for letter in password) else False
-    return check
+    return not any(letter.isspace() for letter in password) 
+    
 
 
 def is_alphanumeric(password):
@@ -49,8 +48,8 @@ def is_alphanumeric(password):
 
     См.: https://docs.python.org/3/library/stdtypes.html#str.isalnum
     """
-    check = True if all(l.isalnum() for l in password) else False
-    return check
+    return all(l.isalnum() for l in password) 
+
 
 
 def starts_not_with_digit(password):
@@ -60,8 +59,8 @@ def starts_not_with_digit(password):
     - https://docs.python.org/3/library/stdtypes.html#str.isdigit
     - https://docs.python.org/3/tutorial/introduction.html#strings
     """
-    check = True if (len(password) == 0) or not (password[0].isdigit()) else False 
-    return check 
+    return len(password) == 0 or not password[0].isdigit()
+
 
 
 CASES = {

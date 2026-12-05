@@ -15,28 +15,35 @@
 
 
 def snapshots(start, deltas):
-    # TODO
-    pass
+    result = [start]
+    current = start 
 
+    for d in deltas: 
+        current += d
+        result.append(current)
+
+    return result 
 
 def positive_snapshots(start, deltas):
-    # TODO
-    pass
+    res = [x for x in snapshots(start, deltas) if x > 0]
+    return res
 
 
 def changes(start, deltas):
-    # TODO
-    pass
+    res = []
+    sn = snapshots(start, deltas)
+    for step in range(1, len(sn)):
+        if sn[step] != sn[step - 1]:
+            res.append((step, sn[step]))
+    return res
 
 
 def unique_values(start, deltas):
-    # TODO
-    pass
+    return(set(snapshots(start, deltas)))
 
 
 def min_max(start, deltas):
-    # TODO
-    pass
+    return (max(snapshots(start, deltas)), min(snapshots(start, deltas)))
 
 
 if __name__ == "__main__":

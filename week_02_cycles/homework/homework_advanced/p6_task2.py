@@ -31,39 +31,59 @@
 
 def hw_2_1_category(exp: int, perf: int) -> str:
     """Вернуть 'senior', 'middle' или 'junior'."""
-    # TODO: реализовать
-    pass
+    if exp >= 5 and perf >= 80:
+        return 'senior'
+    elif exp >= 2 and perf >= 60:
+        return 'middle'
+    else:
+        return 'junior'
 
 
 def hw_2_2_bonus(exp: int, perf: int) -> int:
     """Вернуть процент премии (0/10/15/20/30)."""
-    # TODO: реализовать
-    pass
+    if exp >= 5 and perf >= 80:
+        if perf >= 95:
+            return 30
+        return 20
+    
+    elif exp >= 2 and perf >= 60:
+        if perf >= 75:
+            return 15 
+        return 10
+    else:
+        return 0
 
 
 def hw_2_3_valid(exp: int, perf: int) -> bool:
     """Вернуть True, если стаж и оценка корректны."""
-    # TODO: реализовать
-    pass
+    return True if (exp >= 0 and 0 <= perf <= 100) else False
 
 
 def hw_2_4_line(exp: int, perf: int) -> str:
     """Вернуть 'категория:премия'."""
-    # TODO: реализовать
-    pass
+    if exp >= 5 and perf >= 80:
+        if perf >= 95:
+            return 'senior:30'
+        return 'senior:20'
+    
+    elif exp >= 2 and perf >= 60:
+        if perf >= 75:
+            return 'middle:15' 
+        return 'middle:10'
+    else:
+        return 'junior:0'
 
 
 def hw_2_5_big_bonus(exp: int, perf: int) -> bool:
     """Вернуть True, если премия > 15."""
-    # TODO: реализовать
-    pass
+    return True if exp >= 5 and perf >= 80 else False
+
 
 
 def hw_2_6_any_senior(a_exp: int, a_perf: int,
                      b_exp: int, b_perf: int) -> bool:
     """Вернуть True, если хотя бы один — senior."""
-    # TODO: реализовать
-    pass
+    return True if (a_exp >= 5 and a_perf >= 80) or (b_exp >=5 and b_exp >= 80) else False
 
 
 # ============================================================

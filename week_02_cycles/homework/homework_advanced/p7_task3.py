@@ -13,28 +13,42 @@
 
 
 def level_counts(logs):
-    # TODO
-    pass
+    res = {}
+    for line in logs:
+        level, mess = line.split(":")
+        level = level.strip()
+        res[level] = res.get(level, 0) + 1
+    return res
 
 
 def error_messages(logs):
-    # TODO
-    pass
+    res = []
+    for line in logs:
+        level, mess = line.split(":", 1)
+        if level == "ERROR" and mess not in res:
+            res.append(mess)
+    return res
 
 
 def levels_by_frequency(logs):
-    # TODO
-    pass
+    counts = level_counts(logs)
+    return sorted(counts, key=lambda level: counts[level], reverse=True)
+
 
 
 def has_error_and_warn(logs):
-    # TODO
-    pass
+    counts = level_counts(logs)
+    return True if "ERROR" in counts and "WARN" in counts else False
 
 
 def long_messages_upper(logs):
-    # TODO
-    pass
+    res = []
+    for line in logs:
+        level, mess = line.split(":")
+        mess = mess.strip()
+        if len(mess) > 4: 
+            res.append(mess.upper())
+    return res
 
 
 if __name__ == "__main__":

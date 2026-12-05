@@ -15,28 +15,43 @@
 
 
 def filter_outliers(temps):
-    # TODO
-    pass
+    res =[]
+    for t in temps:
+        if 50 >= int(t) >= -50:
+            res.append(t)
+    return res
 
 
 def normalized(temps):
-    # TODO
-    pass
+    res = []
+    avg = sum(temps) / len(temps)
+    for t in temps: 
+        t -= avg 
+        res.append(t)
+    return res
 
 
 def negative_indices(temps):
-    # TODO
-    pass
+    res = []
+    for t in temps:
+        if t < 0:
+            i = temps.index(t)
+            res.append(i)
+    return res
+
 
 
 def negative_dict(temps):
-    # TODO
-    pass
+    res = {}
+    for t in temps:
+        if t < 0:
+            i = temps.index(t)
+            res[i] = t 
+    return res
 
 
 def sorted_by_abs(temps):
-    # TODO
-    pass
+    return sorted(temps, key=abs)
 
 
 if __name__ == "__main__":

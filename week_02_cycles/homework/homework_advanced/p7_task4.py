@@ -13,28 +13,37 @@
 
 
 def names(cart):
-    # TODO
-    pass
+    names = []
+    for i in cart:
+        names.append(i[0])
+    return names        
 
 
 def total(cart):
-    # TODO
-    pass
+    sum = 0
+    for i in cart:
+        sum += int(i[1] * i[2])
+    return sum
 
 
 def expensive(cart):
-    # TODO
-    pass
-
+    res = []
+    for i in cart:
+        if int(i[1]) > 100:
+            res.append(i)
+    return res
 
 def sorted_by_position_cost(cart):
-    # TODO
-    pass
+    positions = [(name, price * qty) for name, price, qty in cart]
+    return sorted(positions, key=lambda x: x[1], reverse=True)
 
 
 def position_costs(cart):
-    # TODO
-    pass
+    new = {}
+    for name, price, qty in cart:
+        new[name] = price*qty
+    return new
+
 
 
 if __name__ == "__main__":

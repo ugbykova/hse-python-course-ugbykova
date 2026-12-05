@@ -26,50 +26,58 @@ import re
 
 def hw_5_1_keys(data: str) -> list[str]:
     """Вернуть список ключей."""
-    # TODO: реализовать
-    pass
+    res = [d.split('=')[0] for d in data.split(';')]
+    return res
+
 
 
 def hw_5_2_values(data: str) -> list[str]:
     """Вернуть список значений."""
-    # TODO: реализовать
-    pass
+    res = [d.split('=')[1] for d in data.split(';')]
+    return res
 
 
 def hw_5_3_all_nonempty(data: str) -> bool:
     """Вернуть True, если все значения непустые."""
-    # TODO: реализовать
-    pass
+    data = [d.split('=')[1] for d in data.split(';')]
+    return True if all(data) else False
 
 
 def hw_5_4_keys_latin(data: str) -> bool:
     """Вернуть True, если все ключи — только латинские буквы/цифры."""
-    # TODO: реализовать
-    pass
+    data = [d.split('=')[0] for d in data.split(';')]
+    return all(re.fullmatch(r'^[a-zA-Z0-9]+$', d) for d in data)
 
 
 def hw_5_5_has_digit(data: str) -> bool:
     """Вернуть True, если есть хотя бы одна цифра."""
-    # TODO: реализовать
-    pass
+    return any(re.findall(r'\d', data))
 
 
 def hw_5_6_port_ok(data: str) -> bool:
     """Вернуть True, если port задан числом."""
-    # TODO: реализовать
-    pass
+    return bool(any(re.findall(r'\bport=\d+\b', data)))
 
 
 def hw_5_7_host_ok(data: str) -> bool:
     """Вернуть True, если host непустой и без пробелов."""
-    # TODO: реализовать
-    pass
+    for pair in data.split(";"):
+        key, value = pair.split("=", 1)
+        if key == "host":
+            if value != "" and not any(re.findall(r'\s', value)):
+                return True 
+            else:
+                return False 
 
 
 def hw_5_8_to_dict(data: str) -> dict[str, str]:
     """Вернуть словарь пар ключ=значение."""
-    # TODO: реализовать
-    pass
+    result = {}
+
+    for pairs in data.split(';'):
+        key, value = pairs.split('=',1)
+        result[key] = value
+    return result 
 
 
 # ============================================================

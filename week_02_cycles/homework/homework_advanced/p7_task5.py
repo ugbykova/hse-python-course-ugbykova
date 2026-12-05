@@ -14,29 +14,31 @@
 
 
 def flat(grades):
-    # TODO
-    pass
+    flat = [g for grade in grades for g in grade]
+    return flat
+
 
 
 def averages(grades):
-    # TODO
-    pass
+    avg = [sum(gr) / len(gr) for gr in grades]
+    return avg
 
 
 def top_students(names, grades):
-    # TODO
-    pass
+    res = [name for name, avg in zip(names, averages(grades)) if avg >= 4.7]
+    return res
+
 
 
 def name_to_average(names, grades):
-    # TODO
-    pass
+    res = {names[i]: averages(grades)[i] for i in range(len(names))}
+    return res
+    
 
 
 def sorted_names(names, grades):
-    # TODO
-    pass
-
+    pairs = zip(names, averages(grades))
+    return [name for name, avg in sorted(pairs, key=lambda x: x[1], reverse=True)]
 
 if __name__ == "__main__":
     names = ["Ann", "Bob", "Cara"]
