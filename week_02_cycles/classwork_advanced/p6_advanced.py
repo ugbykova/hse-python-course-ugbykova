@@ -20,7 +20,7 @@ import re
 # Проверьте, что x лежит от 1 до 100 включительно одной строкой.
 
 def task_1_4(x: int) -> bool:
-    return True if 1 <= x <= 100 else False
+    return 1 <= x <= 100
 
 
 # ------------------------------------------------------------
@@ -31,7 +31,7 @@ def task_1_4(x: int) -> bool:
 # Верните кортеж (a == b, a < b).
 
 def task_1_5(a: str, b: str) -> tuple[bool, bool]:
-    return (a == b, a > b)
+    return a == b, a > b
 
 
 # ------------------------------------------------------------
@@ -40,7 +40,7 @@ def task_1_5(a: str, b: str) -> tuple[bool, bool]:
 # Запросите возраст и выведите True, если он от 18 до 65 включительно.
 
 def task_1_6(age: int) -> bool:
-    return True if 18 <= age <= 65 else False 
+    return 18 <= age <= 65
 
 # ------------------------------------------------------------
 # Задача 1.7 (уровень 3). Выбор
@@ -67,7 +67,7 @@ def task_1_8(a: float, b: float) -> bool:
 # Запросите три числа. Выведите True, если они идут по возрастанию.
 
 def task_1_9(a: float, b: float, c: float) -> bool:
-    return True if a < b < c else False
+    return a < b < c
 
 
 # ============================================================
@@ -80,7 +80,7 @@ def task_1_9(a: float, b: float, c: float) -> bool:
 # Год високосный, если делится на 4, но не на 100, либо на 400.
 
 def task_2_4(year: int) -> bool:
-    return True if (year % 4 == 0 and year % 100 != 0) or year % 400 == 0 else False
+    return (year % 4 == 0 and year % 100 != 0) or year % 400 == 0
 
 # ------------------------------------------------------------
 # Задача 2.5 (уровень 2). Найди ошибку
@@ -103,7 +103,7 @@ def task_2_5(x: int) -> bool:
 # и содержит "!".
 
 def task_2_6(password: str) -> bool:
-    return True if len(password) > 8 and password.find('!') else False
+    return len(password) > 8 and '!' in password
 
 
 # ------------------------------------------------------------
@@ -138,7 +138,7 @@ def task_2_8(name: str) -> str:
 # права (от 18 лет) и у него нет судимости (переменная clean).
 
 def task_2_9(age: int, clean: bool) -> bool:
-    return True if (age >= 18 and clean == True) else False 
+    return age >= 18 and clean 
     
 # ============================================================
 # Тема 3. if / elif / else
@@ -295,9 +295,8 @@ def task_4_8(a: int, b: int, c: int) -> str:
 
 def task_4_9(login: str, password: str) -> str:
     """Вернуть 'ok' или 'fail'."""
-    if len(login) > 0 and len(password) > 6:
-        if any(s.isdigit for s in password):
-            return "ok"
+    if  login and len(password) > 6 and any(ch.isdigit() for ch in password):
+        return "ok"
     else:
         return "fail"
     
@@ -325,7 +324,7 @@ def task_5_4(s: str) -> tuple[list[str], int]:
 
 def task_5_5(s: str) -> bool:
     """Вернуть True, если s — палиндром без учёта регистра."""
-    return True if s.lower() == s[::-1].lower() else False
+    return s.lower() == s[::-1].lower()
 
 
 # ------------------------------------------------------------
@@ -432,7 +431,7 @@ def task_6_8() -> int:
 # (упрощённо: буквы/цифры, @, буквы, точка, 2–3 буквы).
 
 def task_6_9(email: str) -> bool:
-    return True if re.fullmatch(r'\w+@\w+\.[a-z]{2,3}', email) else False
+    return bool(re.fullmatch(r'\w+@\w+\.[a-z]{2,3}', email))
 
 # ============================================================
 # Assert-тесты

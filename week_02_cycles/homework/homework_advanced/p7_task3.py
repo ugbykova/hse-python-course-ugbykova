@@ -38,7 +38,7 @@ def levels_by_frequency(logs):
 
 def has_error_and_warn(logs):
     counts = level_counts(logs)
-    return True if "ERROR" in counts and "WARN" in counts else False
+    return "ERROR" in counts and "WARN" in counts 
 
 
 def long_messages_upper(logs):

@@ -42,19 +42,19 @@ def hw_3_3_message(line: str) -> str:
 def hw_3_4_well_formed(line: str) -> bool:
     """Вернуть True, если ровно три непустые части."""
     parts = line.split("|")
-    return True if len(parts) == 3 and all(parts) else False
+    return len(parts) == 3 and all(parts) 
     
 
 def hw_3_5_is_alert(line: str) -> bool:
     """Вернуть True, если уровень 'ERROR' или 'WARN'."""
-    return True if (line.split("|")[1] == 'ERROR' or line.split("|")[1] == 'WARN') else False
+    return line.split("|")[1] in ['ERROR', 'WARN']
 
 
 def hw_3_6_date_ok(line: str) -> bool:
     """Вернуть True, если дата вида YYYY-MM-DD."""
     dt = line.split("|")[0]
     date = dt.split(" ")[0]
-    return True if re.fullmatch(r'\d{4}-\d{2}-\d{2}', date) else False
+    return bool(re.fullmatch(r'\d{4}-\d{2}-\d{2}', date))
     
 
 

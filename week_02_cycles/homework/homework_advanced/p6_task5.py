@@ -40,7 +40,7 @@ def hw_5_2_values(data: str) -> list[str]:
 def hw_5_3_all_nonempty(data: str) -> bool:
     """Вернуть True, если все значения непустые."""
     data = [d.split('=')[1] for d in data.split(';')]
-    return True if all(data) else False
+    return all(data) 
 
 
 def hw_5_4_keys_latin(data: str) -> bool:
@@ -56,7 +56,7 @@ def hw_5_5_has_digit(data: str) -> bool:
 
 def hw_5_6_port_ok(data: str) -> bool:
     """Вернуть True, если port задан числом."""
-    return bool(any(re.findall(r'\bport=\d+\b', data)))
+    return any(re.findall(r'\bport=\d+\b', data))
 
 
 def hw_5_7_host_ok(data: str) -> bool:
@@ -64,10 +64,7 @@ def hw_5_7_host_ok(data: str) -> bool:
     for pair in data.split(";"):
         key, value = pair.split("=", 1)
         if key == "host":
-            if value != "" and not any(re.findall(r'\s', value)):
-                return True 
-            else:
-                return False 
+            return value != "" and not re.search(r'\s', value) 
 
 
 def hw_5_8_to_dict(data: str) -> dict[str, str]:

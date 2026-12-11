@@ -18,32 +18,52 @@
 
 def list_logs(dir_path: str) -> list[str]:
     """Отсортированный список путей к *.log."""
-    # TODO: реализовать
-    pass
+    logs = [n for n in os.listdir(dir_path) if n.endswith(".log")]
+    return sorted(os.path.join(dir_path, n) for n in logs)
 
 
 def read_all_lines(dir_path: str) -> list[str]:
     """Все непустые строки из всех *.log (порядок файлов сохраняется)."""
-    # TODO: реализовать
-    pass
+    lines = []
+    for path in list_logs(dir_path):
+        with open(path, encoding="utf-8") as f:
+            for line in f:
+                line = line.strip('\n')
+                if line.strip():
+                    lines.append(line)
+    return lines   
 
 
 def users_in_logs(dir_path: str) -> set[str]:
     """Множество первых слов строк по всем файлам."""
-    # TODO: реализовать
-    pass
+    users = set()
+    for line in read_all_lines(dir_path):
+        user = line.split()[0]
+        users.add(user)
+    return users
 
 
 def filter_to_file(dir_path: str, out_path: str, needle: str) -> int:
     """Записать строки с needle в out_path, вернуть их число."""
-    # TODO: реализовать
-    pass
+    counter = 0 
+    with open(out_path, "w", encoding = "utf-8") as out_f: 
+        for line in read_all_lines(dir_path):
+            if needle in line:
+                counter += 1
+                out_f.write(line + "\n")
+    return counter 
+                
 
 
 def line_counts_by_file(dir_path: str) -> dict[str, int]:
     """{имя файла: число непустых строк}."""
-    # TODO: реализовать
-    pass
+    result = {}
+    for path in list_logs(dir_path):
+        with open(path, encoding = "utf-8") as f:
+            name = os.path.basename(path)
+            count = sum(1 for line in f if line.strip())
+            result[name] = count
+    return result
 
 
 # ============================================================

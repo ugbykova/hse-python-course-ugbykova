@@ -28,22 +28,21 @@ import re
 
 def hw_1_1_login_ok(login: str) -> bool:
     """Вернуть True, если логин корректен."""
-    return True if (3 <= len(login) <= 20 and " " not in login) else False
-
+    return 3 <= len(login) <= 20 and " " not in login
 
 def hw_1_2_email_ok(email: str) -> bool:
     """Вернуть True, если email подходит под шаблон."""
-    return True if re.fullmatch(r'\w+@\w+\.[a-z]{2,3}', email) else False
+    return bool(re.fullmatch(r'\w+@\w+\.[a-z]{2,3}', email))
 
 
 def hw_1_3_age_ok(age: int) -> bool:
     """Вернуть True, если 18 <= age <= 120."""
-    return True if 18 <= age <= 120 else False
+    return 18 <= age <= 120
 
 
 def hw_1_4_all_ok(login: str, email: str, age: int) -> bool:
     """Вернуть True, если все поля корректны."""
-    return True if (hw_1_1_login_ok(login) == True and hw_1_2_email_ok(email) == True and hw_1_3_age_ok(age) == True) else False
+    return hw_1_1_login_ok(login) and hw_1_2_email_ok(email) and hw_1_3_age_ok(age)
 
 
 def hw_1_5_first_error(login: str, email: str, age: int) -> str:

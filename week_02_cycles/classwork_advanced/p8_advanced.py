@@ -417,11 +417,6 @@ def task_5_6(path):
     res = []
     with open(path) as f:
         return [word for line in f for word in line.split() if len(word) > 3]
-        for line in f:
-            for word in line.split():
-                if len(word) > 3:
-                    res.append(word)
-    return res
 
 
 

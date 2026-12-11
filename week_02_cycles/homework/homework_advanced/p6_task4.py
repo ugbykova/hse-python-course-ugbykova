@@ -26,17 +26,17 @@
 
 def hw_4_1_pos_even(x: int) -> bool:
     """Вернуть True, если x > 0 и x % 2 == 0."""
-    return True if x > 0 and x % 2 == 0 else False
+    return x > 0 and x % 2 == 0
 
 
 def hw_4_2_neg_div3(x: int) -> bool:
     """Вернуть True, если x < 0 и x % 3 == 0."""
-    return True if x < 0 and x % 3 == 0 else False 
+    return x < 0 and x % 3 == 0
 
 
 def hw_4_3_is_zero(x: int) -> bool:
     """Вернуть True, если x == 0."""
-    return True if x == 0 else False 
+    return x == 0 
 
 
 def hw_4_4_describe(x: int) -> str:

@@ -56,7 +56,7 @@ def hw_2_2_bonus(exp: int, perf: int) -> int:
 
 def hw_2_3_valid(exp: int, perf: int) -> bool:
     """Вернуть True, если стаж и оценка корректны."""
-    return True if (exp >= 0 and 0 <= perf <= 100) else False
+    return exp >= 0 and 0 <= perf <= 100
 
 
 def hw_2_4_line(exp: int, perf: int) -> str:
@@ -76,14 +76,14 @@ def hw_2_4_line(exp: int, perf: int) -> str:
 
 def hw_2_5_big_bonus(exp: int, perf: int) -> bool:
     """Вернуть True, если премия > 15."""
-    return True if exp >= 5 and perf >= 80 else False
+    return exp >= 5 and perf >= 80 
 
 
 
 def hw_2_6_any_senior(a_exp: int, a_perf: int,
                      b_exp: int, b_perf: int) -> bool:
     """Вернуть True, если хотя бы один — senior."""
-    return True if (a_exp >= 5 and a_perf >= 80) or (b_exp >=5 and b_exp >= 80) else False
+    return (a_exp >= 5 and a_perf >= 80) or (b_exp >=5 and b_exp >= 80)
 
 
 # ============================================================

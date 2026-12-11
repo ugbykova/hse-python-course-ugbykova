@@ -35,7 +35,7 @@ def task_1_1():
 
 def task_1_2():
     x = 42
-    ok = True if x > 0 else False
+    ok = x > 0 
     print(ok)
 
 
@@ -61,7 +61,7 @@ def task_1_3():
 
 def task_1_4():
     x = 42 
-    ok = True if 100 >= x >= 1 else False
+    ok = 100 >= x >= 1
     print(ok)
 
 
@@ -86,7 +86,7 @@ def task_1_5():
 
 def task_1_6():
     age = int(input())
-    n = True if 65 >= age >= 18 else False
+    n = 65 >= age >= 18 
     print(n)
 
 
@@ -113,7 +113,7 @@ def task_2_1():
 
 def task_2_2():
     x = 8 
-    ok = True if x > 0 and x % 2 == 0 else False
+    ok = x > 0 and x % 2 == 0
     print(ok)
 
 

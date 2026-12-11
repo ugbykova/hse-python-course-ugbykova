@@ -20,32 +20,99 @@
 
 def leaf_packages(graph: dict[str, set[str]]) -> set[str]:
     """Пакеты, от которых никто не зависит."""
-    # TODO: реализовать
-    pass
+    all_pack = set(graph)
+    all_dep = set().union(*graph.values())
+    return all_pack - all_dep
 
 
 def root_packages(graph: dict[str, set[str]]) -> set[str]:
     """Пакеты без зависимостей."""
-    # TODO: реализовать
-    pass
+    no_deps = set()
+    for name, deps in graph.items():
+        if not deps: 
+            no_deps.add(name)
+
+    return no_deps
 
 
 def has_cycle(graph: dict[str, set[str]]) -> bool:
     """True, если есть цикл зависимостей."""
-    # TODO: реализовать
-    pass
+    visited = set()
+    stacked = set()
+    for start in graph:
+        if start in visited:
+            continue
+
+        visited.add(start)
+        stacked.add(start)
+        st = [(start, iter(graph[start]))]
+        
+        while st:
+            pack, deps = st[-1]
+            dep = next(deps, None)
+
+            if dep is None:
+                st.pop()
+                stacked.remove(pack)
+
+            elif dep in stacked:
+                return True 
+
+            elif dep not in visited:
+                visited.add(dep)
+                stacked.add(dep)
+                st.append((dep, iter(graph.get(dep, set()))))
+
+    return False
+
+
 
 
 def topo_order(graph: dict[str, set[str]]) -> list[str]:
     """Топологический порядок или [] при цикле."""
-    # TODO: реализовать
-    pass
+    degree = {pkg: 0 for pkg in graph}
+    reverse = {pkg: set() for pkg in graph}
+
+    for pkg, deps in graph.items():
+        for dep in deps:
+            reverse.setdefault(dep, set()).add(pkg)
+            degree[pkg] += 1
+
+    ready = {pkg for pkg, d in degree.items() if d == 0}
+    order = []
+
+    while ready:
+        pkg = ready.pop()
+        order.append(pkg)
+        for n in reverse.get(pkg, set()):
+            degree[n] -= 1
+            if degree[n] == 0:
+                ready.add(n)
+
+    if len(order) != len(graph):
+        return []
+    return order
 
 
 def transitive_counts(graph: dict[str, set[str]]) -> dict[str, int]:
     """{пакет: число всех достижимых зависимостей}."""
-    # TODO: реализовать
-    pass
+    res = {}
+
+    for pkg in graph:
+        visited = set()
+        stack = list(graph[pkg])
+        
+        while stack:
+            current = stack.pop()
+            if current not in visited and current != pkg:
+                visited.add(current)
+                stack.extend(graph.get(current, set()))
+
+        res[pkg] = len(visited)
+        
+    return res
+            
+
 
 
 # ============================================================
